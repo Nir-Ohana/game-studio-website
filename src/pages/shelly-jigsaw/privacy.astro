@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CONTACT_EMAIL, STUDIO } from '../../site';
 
-const effective = 'November 26, 2026';
+const effective = 'December 11, 2026';
 ---
 
 <BaseLayout
@@ -43,8 +43,9 @@ const effective = 'November 26, 2026';
             name, email or photos.
           </li>
           <li>
-            The game is free and shows ads from <strong>Google AdMob</strong>. Google collects some
-            device information to show and measure those ads, as described below.
+            The game is free and shows ads from <strong>Google AdMob</strong> and, on Android,
+            <strong>Unity Ads</strong>. They collect some device information to show and measure
+            those ads, as described below.
           </li>
           <li>
             We advertise the game on Facebook and Instagram. In many countries the app tells
@@ -266,7 +267,8 @@ const effective = 'November 26, 2026';
           <strong>What is kept:</strong> nothing is kept by Ohana Studios. Information collected by
           Google for ads, game measurement and Google Play Games is handled under Google's own retention policies;
           you can manage ad data at <a href="https://myadcenter.google.com" rel="noopener">My Ad Center</a>.
-          Information sent to Meta is handled under Meta's own retention policies.
+          Information sent to Meta is handled under Meta's own retention policies, and information
+          Unity receives for ads under Unity's.
           If you need help, email us at <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
 
@@ -299,6 +301,13 @@ const effective = 'November 26, 2026';
           (for example, how many ads were shown). Google's use of this information is described in
           <a href="https://policies.google.com/technologies/partner-sites" rel="noopener">How Google uses information from sites or apps that use its services</a>
           and the <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.
+        </p>
+        <p id="unity-ads">
+          On Android, AdMob also lets <strong>Unity Ads</strong>, from Unity Technologies, offer to
+          show an ad. When Unity shows it, Unity receives the same kinds of information listed above
+          and uses it under the
+          <a href="https://unity.com/legal/game-player-and-app-user-privacy-policy" rel="noopener">Unity Privacy Policy</a>.
+          It follows the choices you make in the app's privacy message.
         </p>
 
         <h2>Your choices about ads</h2>
@@ -336,7 +345,7 @@ const effective = 'November 26, 2026';
             </thead>
             <tbody>
               <tr><td>Internet and network state</td><td>To load ads, to back up your progress with Google Play Games or iCloud, and to send the game measurements described above. Puzzles are built into the app and do not need a connection.</td></tr>
-              <tr><td>Advertising ID</td><td>Used by Google AdMob and the Meta SDK, and on Android by Google Analytics, to measure ads, as described above.</td></tr>
+              <tr><td>Advertising ID</td><td>Used by Google AdMob and the Meta SDK, and on Android by Unity Ads and Google Analytics, to show and measure ads, as described above.</td></tr>
               <tr><td>Tracking (iPhone)</td><td>Asked with Apple's tracking message. If you allow it, Google AdMob can use the IDFA to show more relevant ads, and the Meta SDK can use it to measure our ads. The game works the same either way.</td></tr>
               <tr><td>Ad and install measurement (install referrer, Android ad services)</td><td>Used by Google AdMob, Google Analytics and the Meta SDK to measure which ads and store pages bring players to the game and, where you allow it, to show more relevant ads.</td></tr>
               <tr><td>Background work (Android: wake lock, foreground service)</td><td>Used by Google's ads and measurement code to finish sending its data when the app is closed. The game itself only schedules the Daily reminder, if you turn it on.</td></tr>
@@ -373,7 +382,8 @@ const effective = 'November 26, 2026';
           We do not run servers that store your game data. Your progress is kept on your phone and,
           if you use cloud saving, in your own Google account or iCloud until you delete it as
           described above. Information collected by Google for ads, game measurement and Google Play Games is kept
-          according to Google's own retention policies.
+          according to Google's own retention policies, and information Unity receives for ads
+          according to Unity's.
         </p>
 
         <h2>Changes to this policy</h2>
