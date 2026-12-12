@@ -1,9 +1,13 @@
 # Shelly: Cozy Jigsaw Puzzles. Ads come through Google AdMob, which also lets
-# Unity Ads bid (Nir-Ohana/puzzle-game#1075).
+# Unity Ads (Nir-Ohana/puzzle-game#1075) and Meta Audience Network
+# (Nir-Ohana/puzzle-game#1083) bid.
 OWNERDOMAIN=ohana-studios.me
 
 # Google AdMob
 google.com, pub-7409104514915121, DIRECT, f08c47fec0942fa0
+
+# Meta Audience Network (copied from Monetization Manager, Verify your app, 12 Dec 2026)
+facebook.com, 2198523191086908, DIRECT, c3e20eee3f780d68
 
 # Unity Ads (copied from Unity's dashboard, Monetization > Settings > Organization, 10 Dec 2026)
 unity.com, 168437940, DIRECT, 96cabb5fbdde37a7
