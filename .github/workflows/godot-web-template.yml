@@ -11,14 +11,16 @@ on:
     inputs:
       godot_version:
         description: Godot tag to build, matching the games' editor
-        default: 4.7.1-stable
+        default: 4.8-stable
+      em_version:
+        description: Emscripten version Godot's own web builds use for this release
+        default: 6.0.12
 
 permissions:
   contents: write
 
 env:
-  # Emscripten version Godot's own web builds use for this release.
-  EM_VERSION: 4.0.11
+  EM_VERSION: ${{ inputs.em_version }}
   TAG: godot-web-${{ inputs.godot_version }}-slim
 
 jobs:
