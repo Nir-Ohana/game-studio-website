@@ -38,7 +38,7 @@ body {
 }
 
 #status {
-	background-color: #c6eff2;
+	background-color: #f0e4d2;
 	display: flex;
 	flex-direction: column;
 	justify-content: center;
@@ -92,7 +92,11 @@ body {
 		</style>
 		<link id="-gd-engine-icon" rel="icon" type="image/png" href="index.icon.png" />
 <link rel="apple-touch-icon" href="index.apple-touch-icon.png"/>
-
+<style>body { background-color: #f0e4d2; } #canvas { right: 0; margin: 0 auto; }</style>
+<script>
+// The game is portrait. In a wide window it stays a 9 by 16 column in the middle.
+Object.defineProperty(window, 'innerWidth', { get: () => Math.min(document.documentElement.clientWidth, Math.ceil(window.innerHeight * 9 / 16)) });
+</script>
 	</head>
 	<body>
 		<canvas id="canvas">
@@ -111,7 +115,7 @@ body {
 
 		<script src="index.js"></script>
 		<script>
-const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"index.00cbd2193216.pck","experimentalVK":false,"fileSizes":{"index.00cbd2193216.pck":3757732,"index.wasm":39513091},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+const GODOT_CONFIG = {"args":[],"canvasResizePolicy":2,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":true,"executable":"index","mainPack":"index.852a5209cfa0.pck","experimentalVK":false,"fileSizes":{"index.852a5209cfa0.pck":7981136,"index.wasm":20947406},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
 const GODOT_THREADS_ENABLED = false;
 const engine = new Engine(GODOT_CONFIG);
 

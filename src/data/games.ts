@@ -20,10 +20,12 @@ export const rocketScreens = [
 
 export const piliShots = '/images/games/pili-words/screens';
 export const piliScreens = [
-  { src: `${piliShots}/play.webp`, title: 'Find the fit', text: 'Tap a word, then the spot where it belongs.', alt: 'Pili Words board with Used for cleaning, Has bristles and In the bathroom circles; TOOTHBRUSH locked in the middle and PAINTBRUSH selected' },
-  { src: `${piliShots}/mystery.webp`, title: 'Mystery circles', text: 'Later puzzles hide a category for you to work out.', alt: 'Level 49 mystery board with Has a lid and Holds food shown, the third category hidden and three words locked in' },
-  { src: `${piliShots}/win.webp`, title: 'Three stars', text: 'Solve with no slips and no hints for a perfect score.', alt: 'Perfect! card with three gold stars, the three connections and a five-day streak' },
-  { src: `${piliShots}/levels.webp`, title: 'Ninety-six levels', text: 'Eight reef chapters, unlocked one level at a time.', alt: 'Sunny Shallows reef path with star ratings on solved levels and Pili waiting at level 12' },
+  { src: `${piliShots}/play.webp`, title: 'Find the fit', text: 'Tap a word, then the spot where it belongs.', alt: 'Level 10 with Has a shell, Found in water and Common food circles; LOBSTER, TORTOISE and EGG locked in and RAFT picked up from the tray' },
+  { src: `${piliShots}/mystery.webp`, title: 'Mystery circles', text: 'Name the hidden category to win a bonus star.', alt: 'Level 12 asks What is this circle? above the words BREAD BASKET, SQUIRT GUN, SAUCEPAN and LUNCHBOX, with For school, Holds water and Made of plastic to choose from' },
+  { src: `${piliShots}/win.webp`, title: 'Stars to win', text: 'No slips and no hints make it perfect.', alt: 'Perfect! page with three gold stars and a purple bonus star, Sunny Shallows finished, and Pili trying on a new sun hat' },
+  { src: `${piliShots}/levels.webp`, title: 'Chapter after chapter', text: 'Over 200 levels, and every chapter has its own water.', alt: 'The Kelp Forest path of numbered levels with their stars over green cut-paper waves, and Pili with three sea friends' },
+  { src: `${piliShots}/friends.webp`, title: 'Friends from the reef', text: 'Your stars bring sea friends to swim with Pili.', alt: "Pili's friends: a starfish, a crab and a clownfish have come, with the shadows of nine more and the stars that bring them" },
+  { src: `${piliShots}/dress-up.webp`, title: 'Dress up Pili', text: 'Each finished chapter brings something to wear.', alt: 'Pili the purple octopus wearing a coral flower and a kelp scarf, above a card of hats, glasses and more' },
 ];
 
 export const features = [
@@ -43,10 +45,11 @@ export const rocketFeatures = [
 
 export const piliFeatures = [
   { title: 'Think, then place', text: 'Each puzzle has three overlapping circles and seven everyday words. A word in an overlap must fit every circle it touches, so a bat sits where "Has a tail" meets "Can fly".' },
-  { title: 'Clever, not tricky', text: 'Ninety-six puzzles draw on over 100 categories, from Has horns to Melts to Starts with B. No word gives its answer away, and every word comes with a short explanation.' },
-  { title: 'Mystery circles', text: 'Once you know the ropes, some puzzles hide one or two categories. Work out what the words have in common, and the labels appear when you solve.' },
-  { title: 'Stars and streaks', text: 'Earn up to three stars on each puzzle. Solve a level on consecutive days to build a streak, then share your result without spoilers.' },
-  { title: 'Help when you want it', text: 'Five tries per puzzle, with correct words locking in green. A hint places one word for you without costing a try; it just caps that puzzle at two stars.' },
+  { title: 'Clever, not tricky', text: 'Over 200 puzzles draw on everyday categories, from Has horns to Melts to Starts with B. No word gives its answer away, and every word comes with a short explanation.' },
+  { title: 'Mystery circles', text: 'Once you know the ropes, some puzzles hide a category or two. Work out what the words have in common and name it for a bonus star. Later on, one word may fit nowhere at all.' },
+  { title: 'Friends and keepsakes', text: 'The stars you win bring twelve sea friends to Pili, from a starfish to a whale. Finish a chapter and Pili gets something new to wear.' },
+  { title: 'Stars and streaks', text: 'Win up to three stars on each puzzle. Solve one on days in a row to build a streak, then share your result without spoilers.' },
+  { title: 'Help when you want it', text: 'Five tries per puzzle, and right words lock in as you go. A hint places one word for you without costing a try; it just caps that puzzle at two stars.' },
 ];
 
 export interface Game {
@@ -145,20 +148,20 @@ export const games: Game[] = [
   {
     slug: 'pili-words',
     path: '/pili-words/',
-    demo: { src: '/pili-words-play/index.html', intro: 'Play the first chapter, Sunny Shallows: twelve levels, free, with no download or account. Start with a short guided tutorial. Tap a word, then tap the spot where it belongs, and press Check when you are ready.', size: '42 MB' },
+    demo: { src: '/pili-words-play/index.html', intro: 'Play the first chapter, Sunny Shallows: twelve levels, free, with no download or account. Start with a short guided tutorial. Tap a word, then tap the spot where it belongs, and press Check when you are ready.', size: '29 MB' },
     status: 'In development · Android',
     name: 'Pili Words',
     mood: 'Find the fit. Join it up.',
     button: 'btn-pili',
     title: 'Pili Words: Word Circles Puzzle Game',
-    description: 'Pili Words is a word circles puzzle game in development for Android. Play the first chapter free in your browser. Sort everyday words into three overlapping circles, earn stars and keep a streak with Pili the octopus.',
+    description: 'Pili Words is a word circles puzzle game in development for Android. Play the first chapter free in your browser. Sort everyday words into three overlapping circles, and win stars and sea friends with Pili the octopus.',
     genre: 'Word puzzle',
     tagline: 'Seven words. Three circles. One clever fit.',
     introduction: 'Join Pili the octopus and sort everyday words into three overlapping circles. Each word belongs in exactly one spot, and the overlaps are where it gets interesting.',
     detailHeading: 'Every word has its place',
     details: [
       'Pili means "to join" in Hawaiian, and that is the whole idea. A comet has a tail but no wings. An airplane has both. A paper plane has wings but no tail. Place all seven words, press Check, and correct words lock in.',
-      'Ninety-six levels across eight chapters, from Sunny Shallows to the Mangrove Maze, start with every category shown, then move on to mystery boards where one or two categories stay hidden until you solve. Each level unlocks when you solve the one before it, and stars on every level give you a reason to come back for a perfect score.',
+      'Over 200 levels take you from Sunny Shallows to Moonlit Cove, all cut from paper. They start with every category shown, then move on to mystery boards where a category or two stay hidden for you to name. Each level opens when you solve the one before it, and your stars bring Pili new friends along the way.',
     ],
     icon: '/images/games/pili-words/app-icon.png',
     hero: `${piliShots}/play.webp`,
@@ -166,9 +169,9 @@ export const games: Game[] = [
     screens: piliScreens,
     features: piliFeatures,
     questions: [
-      { question: 'Can I play without downloading anything?', answer: 'Yes. A free demo with the first chapter, twelve levels, runs right here in your browser with no account. The full game, with 96 levels, is in development for Android.' },
+      { question: 'Can I play without downloading anything?', answer: 'Yes. A free demo with the first chapter, twelve levels, runs right here in your browser with no account. The full game, with over 200 levels, is in development for Android.' },
       { question: 'Does it need the internet?', answer: 'The browser version needs a connection to load the first time. The Android version will play fully offline, need no account, and keep your stars and streak on your phone.' },
-      { question: 'How do stars work?', answer: 'Solve with no mistakes and no hints for three stars. One mistake or one hint earns two, and any other solve earns one. Replaying a puzzle keeps your best result.' },
+      { question: 'How do stars work?', answer: 'Solve with no mistakes and no hints for three stars. One mistake or one hint earns two, and any other solve earns one. Naming a hidden category adds a bonus star. Replaying a puzzle keeps your best result.' },
       { question: 'What happens if I run out of tries?', answer: 'You can try the puzzle again from the start or look at the solution, which explains why each word belongs where it does.' },
     ],
   },
