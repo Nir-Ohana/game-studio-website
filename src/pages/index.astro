@@ -1,10 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PaperSea from '../components/PaperSea.astro';
 import WaveEdge from '../components/WaveEdge.astro';
 import { CONTACT_EMAIL } from '../site';
 import { games } from '../data/games';
 
 const [shelly, rocket, pili] = games;
+// The poster shows the first two; the reel shows the rest.
+const [play, daily, ...reel] = ['play', 'daily', 'home', 'adventure', 'postcards', 'shop', 'puzzles', 'complete']
+  .map((name) => shelly.screens.find((screen) => screen.src.endsWith(`/${name}.webp`))!);
 const small = (src: string) => src.replace(/\.webp$/, '-340.webp');
 
 // Shelly's best moments, each a big icon and one short line.
@@ -16,13 +20,8 @@ const moments = [
 ];
 ---
 
-<BaseLayout title="Ohana Studios: Shelly Jigsaw, Rocket Rabbit & Pili Words">
+<BaseLayout title="Ohana Studios: Shelly Jigsaw, Rocket Rabbit & Pili Words" sea={false}>
   <section class="poster" id="games" aria-labelledby="poster-title">
-    <picture class="poster-art">
-      <source media="(max-width: 760px)" srcset="/images/backgrounds/lagoon-tall.webp" width="900" height="1198" />
-      <img src="/images/backgrounds/lagoon-wide.webp" width="2000" height="859" alt="" fetchpriority="high" />
-    </picture>
-    <canvas class="poster-waves" aria-hidden="true"></canvas>
     <div class="wrap poster-inner">
       <div class="poster-copy">
         <img class="poster-icon" src={shelly.icon} width="88" height="88" alt="" />
@@ -37,13 +36,16 @@ const moments = [
         <a class="text-link" href={`${shelly.path}#play`}>Play one puzzle in your browser</a>
       </div>
       <div class="poster-phones" aria-hidden="true">
-        <div class="phone poster-phone poster-phone-back"><img src={small(shelly.screens[2].src)} width="340" height="737" alt="" /></div>
-        <div class="phone poster-phone poster-phone-front"><img src={shelly.screens[1].src} width="540" height="1170" alt="" /></div>
+        <div class="phone poster-phone poster-phone-back"><img src={small(daily.src)} width="340" height="737" alt="" /></div>
+        <div class="phone poster-phone poster-phone-front"><img src={play.src} width="540" height="1170" alt="" /></div>
       </div>
     </div>
+    <PaperSea>
+      <img class="sea-shelly" src="/images/games/shelly-jigsaw/shelly.webp" width="440" height="410" alt="" />
+    </PaperSea>
   </section>
 
-  <section class="reel" aria-labelledby="reel-title">
+  <section class="reel on-deep" aria-labelledby="reel-title">
     <div class="wrap">
       <div class="band-head">
         <h2 id="reel-title">One lovely picture at a time</h2>
@@ -51,7 +53,7 @@ const moments = [
       </div>
     </div>
     <ul class="reel-strip">
-      {shelly.screens.map((screen) => (
+      {reel.map((screen) => (
         <li class="reel-item">
           <div class="phone"><img src={small(screen.src)} srcset={`${small(screen.src)} 340w, ${screen.src} 540w`} sizes="(max-width: 760px) 62vw, 240px" width="340" height="737" alt={screen.alt} loading="lazy" /></div>
           <span>{screen.title}</span>
@@ -72,7 +74,7 @@ const moments = [
     </div>
   </section>
 
-  <WaveEdge seed={3} from="var(--pearl)" to="var(--rocket-sky)" />
+  <WaveEdge seed={3} from="var(--deep)" to="var(--rocket-sky)" />
   <section class="band band-rocket" aria-labelledby="rocket-title">
     <div class="wrap band-grid">
       <div class="band-copy">
@@ -112,8 +114,8 @@ const moments = [
     </div>
   </section>
 
-  <WaveEdge seed={11} from="var(--pili-peach)" to="var(--brand-deep)" />
-  <section class="studio" id="contact" aria-labelledby="studio-title">
+  <WaveEdge seed={11} from="var(--pili-peach)" to="var(--deep)" />
+  <section class="studio on-deep" id="contact" aria-labelledby="studio-title">
     <div class="wrap studio-grid">
       <img class="studio-logo" src="/images/logo-mark-480.webp" width="480" height="480" alt="Ohana Studios logo: a paper sun rising behind two waves that form a heart" loading="lazy" />
       <div class="studio-copy">
@@ -128,85 +130,4 @@ const moments = [
       </div>
     </div>
   </section>
-  <WaveEdge seed={13} from="transparent" to="var(--ink)" flip />
 </BaseLayout>
-
-<script>
-  // Code-drawn waves along the foot of the poster: three seeded layers that drift
-  // slowly. A new seed each visit; still for visitors who turn off motion.
-  const canvas = document.querySelector<HTMLCanvasElement>('.poster-waves');
-  const context = canvas?.getContext('2d');
-  if (canvas && context) {
-    const still = matchMedia('(prefers-reduced-motion: reduce)');
-    const pearl = getComputedStyle(document.documentElement).getPropertyValue('--pearl').trim() || '#fffdf8';
-    let seed = (Math.random() * 2 ** 31) >>> 0;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    const layers = [
-      { y: 0.38, amp: 0.12, colour: 'rgba(255, 253, 248, 0.45)' },
-      { y: 0.6, amp: 0.1, colour: 'rgba(227, 243, 245, 0.8)' },
-      { y: 0.8, amp: 0.07, colour: pearl },
-    ].map((layer) => ({
-      ...layer,
-      k1: 1 + rnd() * 1.5, k2: 2.5 + rnd() * 2.5,
-      p1: rnd() * 6.283, p2: rnd() * 6.283,
-      speed: (0.08 + rnd() * 0.12) * (rnd() < 0.5 ? -1 : 1),
-    }));
-    let visible = true;
-    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; }).observe(canvas);
-    const draw = (time: number) => {
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      const ratio = Math.min(devicePixelRatio || 1, 2);
-      if (canvas.width !== Math.round(width * ratio) || canvas.height !== Math.round(height * ratio)) {
-        canvas.width = Math.round(width * ratio);
-        canvas.height = Math.round(height * ratio);
-      }
-      context.setTransform(ratio, 0, 0, ratio, 0, 0);
-      context.clearRect(0, 0, width, height);
-      for (const layer of layers) {
-        context.beginPath();
-        context.moveTo(0, height);
-        for (let x = 0; x <= width + 4; x += 4) {
-          const u = (x / width) * 6.283;
-          const wave = 0.7 * Math.sin(u * layer.k1 + layer.p1 + time * layer.speed) + 0.3 * Math.sin(u * layer.k2 + layer.p2 - time * layer.speed * 1.6);
-          context.lineTo(x, height * (layer.y + layer.amp * wave));
-        }
-        context.lineTo(width, height);
-        context.closePath();
-        context.fillStyle = layer.colour;
-        context.fill();
-      }
-    };
-    const loop = (ms: number) => {
-      if (visible && !still.matches) draw(ms / 1000);
-      requestAnimationFrame(loop);
-    };
-    draw(0);
-    addEventListener('resize', () => draw(performance.now() / 1000));
-    still.addEventListener('change', () => draw(performance.now() / 1000));
-    requestAnimationFrame(loop);
-  }
-
-  // Parallax: the poster painting scrolls at 55% of the page's speed, so it
-  // sinks slowly behind the card. Only while the poster is on screen; still
-  // for visitors who turn off motion.
-  const art = document.querySelector<HTMLElement>('.poster-art');
-  const poster = art?.closest<HTMLElement>('.poster');
-  if (art && poster) {
-    const calm = matchMedia('(prefers-reduced-motion: reduce)');
-    let queued = false;
-    const place = () => {
-      queued = false;
-      const y = calm.matches ? 0 : Math.min(scrollY, poster.offsetTop + poster.offsetHeight) * 0.45;
-      art.style.transform = y ? `translate3d(0, ${y.toFixed(1)}px, 0)` : '';
-    };
-    addEventListener('scroll', () => {
-      if (!queued) {
-        queued = true;
-        requestAnimationFrame(place);
-      }
-    }, { passive: true });
-    calm.addEventListener('change', place);
-    place();
-  }
-</script>

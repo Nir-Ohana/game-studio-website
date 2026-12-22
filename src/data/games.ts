@@ -1,11 +1,13 @@
 export const shots = '/images/games/shelly-jigsaw/screens';
 export const screens = [
-  { src: `${shots}/home.webp`, title: 'Pick up where you left off', text: 'Shelly says hello and your puzzle waits right where you left it.', alt: 'Shelly says good evening above the Peony Garden Daily puzzle with a Continue button, and three more puzzles in progress below' },
-  { src: `${shots}/play.webp`, title: 'Big pieces, easy to see', text: 'Pieces snap gently into place. Sort edges and middles in the tray.', alt: 'A cottage garden puzzle nearly done, with large pieces in the tray below the board' },
-  { src: `${shots}/daily.webp`, title: 'A new picture every day', text: 'Pick the size you like. Earlier days wait for you, too.', alt: "Today's Daily picture, a field of sunflowers at sunset, with a 48-piece size picker, a Start button and the month of earlier puzzles" },
-  { src: `${shots}/adventure.webp`, title: 'Adventure', text: 'Chapter after chapter of hand-picked puzzles.', alt: 'The painted Adventure map in chapter 1, Sunlit Shallows: a trail of round puzzle pictures over a coral reef and a sea turtle, with Shelly at level 4' },
-  { src: `${shots}/puzzles.webp`, title: 'Hundreds of pictures', text: 'Animals, cozy places and more. Or use your own photo.', alt: 'The Puzzles screen with a Use your own photo button and an Animals row showing a woodland tea party, a puppy and kitten, a badger tailor and a cat napping in a bookshop' },
-  { src: `${shots}/complete.webp`, title: 'Enjoy the picture', text: 'A moment to admire what you have made.', alt: "Finished windmill picture with three stars, the time, hints used and shells earned, and a button to play today's picture" },
+  { src: `${shots}/home.webp`, title: 'Pick up where you left off', text: 'Your puzzle waits right where you left it.', alt: 'The Home screen: a cat asleep on a windowsill among tomato plants and flowers, a Continue button, and three more puzzles in progress' },
+  { src: `${shots}/play.webp`, title: 'Big pieces, easy to see', text: 'Pieces snap gently into place. No clock, no rush.', alt: 'A puzzle of three kittens in a basket of yarn, nearly done, with the last large pieces in the tray below the board' },
+  { src: `${shots}/daily.webp`, title: 'A new picture every day', text: 'Pick the size you like. Earlier days wait for you, too.', alt: "Today's Daily picture with a 48-piece size button and a Start button, above the month's earlier puzzles" },
+  { src: `${shots}/adventure.webp`, title: 'Adventure', text: 'Chapter after chapter of hand-picked puzzles.', alt: 'The painted Adventure map: a trail of round puzzle pictures climbs from a reef to a tall ship, with Shelly beside level 7' },
+  { src: `${shots}/postcards.webp`, title: 'Postcards', text: "Spend shells to fix up Shelly's favorite places.", alt: 'Postcards: a painted cove with a lighthouse, a cottage, a bench and a rowing boat, and a button to restore the hammock for 180 shells' },
+  { src: `${shots}/shop.webp`, title: 'Make it yours', text: 'Swap shells for new frames and tables.', alt: 'The Shop: a half-finished puzzle on the pink Coral table, with a button to unlock the table for 150 shells' },
+  { src: `${shots}/puzzles.webp`, title: 'Hundreds of pictures', text: 'Animals, cozy places and more. Or use your own photo.', alt: 'The Puzzles screen with an Animals group: two rabbits at tea, a badger tailor, a cat asleep on books and an owl postmaster' },
+  { src: `${shots}/complete.webp`, title: 'Enjoy the picture', text: 'A moment to admire what you have made.', alt: "A finished tea parlor picture with 25 shells earned, Shelly saying Every piece by yourself, lovely, and a button to play today's picture" },
 ];
 
 export const rocketShots = '/images/games/rocket-rabbit/screens';
@@ -24,38 +26,13 @@ export const piliScreens = [
   { src: `${piliShots}/levels.webp`, title: 'Ninety-six levels', text: 'Eight reef chapters, unlocked one level at a time.', alt: 'Sunny Shallows reef path with star ratings on solved levels and Pili waiting at level 12' },
 ];
 
-// Icon paths (24px, stroke) shared by the feature cards.
 export const features = [
-  {
-    title: 'Easy to read',
-    text: 'Large, clear text and big buttons on every screen. Turn on Reduce motion if you prefer things still.',
-    icon: '<path d="M4 7V5h12v2M10 5v14M7 19h6M14 12v-1h6v1M17 11v8M15.5 19h3"/>',
-  },
-  {
-    title: 'No rush, no pressure',
-    text: 'There is no countdown. Take two minutes or two days. Your puzzle waits exactly where you left it.',
-    icon: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
-  },
-  {
-    title: 'Room for every piece',
-    text: 'Pinch to zoom, sort edge and middle pieces, and let each piece snap gently into place. Optional zoom buttons help, too.',
-    icon: '<path d="M9 3h4a2 2 0 1 1 4 0h2v6a2 2 0 1 0 0 4v6h-6a2 2 0 1 0-4 0H3v-6a2 2 0 1 1 0-4V3z"/>',
-  },
-  {
-    title: 'A journey with Shelly',
-    text: 'Travel chapter by chapter through hand-picked puzzles. Finish each chapter to collect a Field Note with a little fact from Shelly.',
-    icon: '<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
-  },
-  {
-    title: 'A gentle hint',
-    text: 'Every puzzle starts with free hints, more for bigger puzzles. Get another for 25 earned shells or choose to watch a short ad. You always see the cost first.',
-    icon: '<path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.6.6 1 1.4 1 2.5h6c0-1.1.4-1.9 1-2.5A6 6 0 0 0 12 3z"/>',
-  },
-  {
-    title: 'A collection of your own',
-    text: 'Finished pictures live in My puzzles, ready to play again. Puzzles work offline, and your progress stays on your phone.',
-    icon: '<path d="M20 12v9H4v-9M2 7h20v5H2zM12 21V7M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/>',
-  },
+  { title: 'Easy to read', text: 'Large, clear text and big buttons on every screen. If your phone is set to reduce motion, the game keeps things still, too.' },
+  { title: 'No rush, no pressure', text: 'There is no countdown. Take two minutes or two days. Your puzzle waits exactly where you left it.' },
+  { title: 'Room for every piece', text: 'Pinch to zoom, show only the edge pieces, and let each piece snap gently into place. Optional zoom buttons help, too.' },
+  { title: 'Places to fix up', text: "Puzzles earn shells. Spend them to restore Shelly's cove, one thing at a time, then travel on to the next place. A small gift of shells waits for you each day." },
+  { title: 'A gentle hint', text: 'Every puzzle starts with free hints, more for bigger puzzles. Get another for 25 earned shells or choose to watch a short ad. You always see the cost first.' },
+  { title: 'Make it yours', text: 'Choose a frame for your pictures and a table to play on. Some cost shells, and a few special ones are earned by playing. Finished pictures stay in My puzzles, ready to play again.' },
 ];
 
 export const rocketFeatures = [
@@ -93,7 +70,7 @@ export interface Game {
   stores?: { label: string; href: string }[];
   platforms?: string[];
   screens: typeof screens;
-  features: { title: string; text: string; icon?: string }[];
+  features: { title: string; text: string }[];
   questions: { question: string; answer: string }[];
 }
 
@@ -114,7 +91,7 @@ export const games: Game[] = [
     detailHeading: 'A puzzle for the way you like to play',
     details: [
       'Start small with a quick puzzle, or settle into a big Daily jigsaw with hundreds of pieces. A new picture arrives every day in the size you like. Missed a day? Earlier puzzles wait for you, so there is no streak to keep.',
-      'Adventure takes you chapter by chapter, from sunny reefs to cozy storybook scenes, and each finished chapter brings a Field Note from Shelly. You can also turn one of your own photos into a puzzle; it stays on your phone. Your finished pictures stay together in My puzzles.',
+      "Adventure takes you chapter by chapter, from sunny reefs to cozy storybook scenes. The shells you earn fix up Shelly's favorite places, and each finished place becomes a postcard to keep. You can also turn one of your own photos into a puzzle; it stays on your phone.",
     ],
     icon: '/images/games/shelly-jigsaw/app-icon.png',
     hero: `${shots}/home.webp`,
@@ -128,10 +105,11 @@ export const games: Game[] = [
     features,
     questions: [
       { question: 'Where can I download Shelly Jigsaw?', answer: 'Shelly Jigsaw is free on Google Play for Android phones and on the App Store for iPhone and iPad.' },
-      { question: 'Can I play the puzzles offline?', answer: 'Yes. The puzzle pictures are bundled with the game, and progress stays on your phone. You do not need an account to play. Ads and optional rewarded videos need an internet connection.' },
-      { question: 'Is Shelly Jigsaw good for seniors?', answer: 'Yes. It is made for adults and seniors who want bigger pieces and clearer text. Large controls, clear text and gentle snapping help make play comfortable. You can pinch to zoom or turn on zoom buttons, sort edge and middle pieces, and reduce motion in Settings. There is no countdown to beat.' },
+      { question: 'Can I play the puzzles offline?', answer: 'Yes. Once the game has downloaded its pictures, you can play anywhere, and you do not need an account. Progress is saved on your phone, and a cloud save with Google Play Games or iCloud can bring it back on a new one. Ads and optional rewarded videos need an internet connection.' },
+      { question: 'Is Shelly Jigsaw good for seniors?', answer: 'Yes. It is made for adults and seniors who want bigger pieces and clearer text. Large controls, clear text and gentle snapping help make play comfortable. You can pinch to zoom, turn on zoom buttons or show only the edge pieces. There is no countdown to beat.' },
       { question: 'Can I make a jigsaw puzzle from my own photos?', answer: 'Yes. Pick any photo on your phone, such as grandchildren, pets or a family trip, and play it as a jigsaw puzzle. Your photo stays on your phone. It is never uploaded or shared.' },
-      { question: 'How do hints and ads work?', answer: 'Each puzzle starts with free hints: one on small puzzles, up to three on big ones. Additional hints cost 25 shells earned through play, or you can choose a short rewarded ad. After your first few puzzles, the game also shows occasional full-screen ads between puzzles. The hint button always shows what the next hint costs, and the first paid hint in a puzzle asks before spending.' },
+      { question: 'What are the shells for?', answer: "You earn shells by finishing puzzles, and a small gift of them waits each day. Spend them on fixing up Shelly's favorite places, on new frames and tables, or on an extra hint. Nothing in the game costs real money." },
+      { question: 'How do hints and ads work?', answer: 'Each puzzle starts with free hints: one on small puzzles, up to three on big ones. Additional hints cost 25 shells earned through play, or you can choose a short rewarded ad. After your first several puzzles, the game also shows occasional full-screen ads between puzzles. The hint button always shows what the next hint costs, and the first paid hint in a puzzle asks before spending.' },
     ],
   },
   {

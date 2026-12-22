@@ -2,11 +2,11 @@
 
 The studio site at [ohana-studios.me](https://ohana-studios.me): showcases for Shelly Jigsaw, Rocket Rabbit and Pili Words, plus Shelly Jigsaw's privacy policy.
 
-The shared layout follows Shelly Jigsaw's in-game style (aqua background, pearl cards, dark readable text, Nunito). Rocket Rabbit has its own pixel art and sunny accent. The header and site icons use the Ohana Studios paper-cut sunrise heart. Tokens are at the top of `src/styles/global.css`.
+The shared layout follows Shelly Jigsaw's paper look (cream paper page, cream cards on a gold edge, teal paper buttons, a paper sea at the foot, dark readable text, Nunito). Rocket Rabbit has its own pixel art and sunny accent. The header and site icons use the Ohana Studios paper-cut sunrise heart. Tokens are at the top of `src/styles/global.css`.
 
 ## Pages
 
-The homepage is one long page that leads with Shelly Jigsaw: a painted lagoon poster (Krea 2, `public/images/backgrounds/lagoon-wide.webp` and `lagoon-tall.webp` for phones) with code-drawn waves that drift along its foot and stand still under reduced motion, then a fan of Shelly's screens and four short reasons to play. Rocket Rabbit and Pili Words follow as full-width bands in their own colors, joined by wave edges drawn at build time (`src/components/WaveEdge.astro`). The shared header uses the sunrise heart studio mark, and the layout adapts to narrow phone screens. Browser demos load only after the player chooses to play.
+The homepage is one long page that leads with Shelly Jigsaw: a poster on cream paper with two screens and Shelly swimming in a paper sea whose waves drift slowly and stand still under reduced motion (`src/components/PaperSea.astro`), then a fan of Shelly's screens on the deep teal paper and four short reasons to play. The other pages end in the same paper sea, with the footer on its floor. Rocket Rabbit and Pili Words follow as full-width bands in their own colors, joined by wave edges drawn at build time (`src/components/WaveEdge.astro`). The shared header uses the sunrise heart studio mark, and the layout adapts to narrow phone screens. Browser demos load only after the player chooses to play.
 
 | URL | Source |
 | --- | --- |
@@ -18,16 +18,14 @@ The homepage is one long page that leads with Shelly Jigsaw: a painted lagoon po
 | `/privacy` | Redirects to the Shelly Jigsaw policy (`astro.config.mjs`) |
 | `/app-ads.txt` | `public/app-ads.txt` (AdMob authorized sellers) |
 
-The homepage links to every dedicated game page and retains its game section anchors. Both games are labeled **In development · Android**; add a store link only when public availability is confirmed. The existing `/privacy` redirect remains specific to Shelly Jigsaw.
+The homepage links to every dedicated game page and retains its game section anchors. Shelly Jigsaw links to both stores. Rocket Rabbit and Pili Words are labeled **In development · Android**; add a store link only when public availability is confirmed. The existing `/privacy` redirect remains specific to Shelly Jigsaw.
 
 The contact email is set once in `src/site.ts`.
 
 ## Game content and assets
 
-Refreshed September 28, 2026 from the local game projects:
-
-- **Shelly Jigsaw** — `C:/dev/puzzle-game`, revision `3d232db`. Features checked against the Adventure catalog, Daily puzzle sizes, hint system and current player-experience docs. Screenshots come from `docs/evidence/schell-lenses/2026-09-27/` (`home.png`, `adventure.png`, `daily.png`, `completion-photo.png`); the app icon comes from `design/store-listing/icon-play-512.png`.
-- **Rocket Rabbit** — `C:/Users/Nir/orca/rocket-rabbit`, revision `4e926dc`. Features checked against the README, `Characters.gd`, `Zones.gd` and the cosmetics catalog. Fresh screenshots were captured with `tools/capture_screenshots.tscn` (`00_menu`, `01_start`, `94_friends`, `92_shop_hats`) using a temporary player profile. The older screenshots in `docs/design/screenshots/` predate the pixel art. The app icon and feature art come from `docs/store/`.
+- **Shelly Jigsaw** — `C:/dev/puzzle-game`, refreshed December 22, 2026 from revision `30e0ed54` (Nir-Ohana/puzzle-game#1215). The eight screens were captured from that build with a throwaway returning-player profile, the way `tools/store_screenshots.gd` stages the store set, at 1080 × 2340. The app icon comes from `design/store-listing/icon-play-512.png`, and Shelly on the poster from `design/brand/shelly_art/poses_paper/shelly_wave.png`. The paper tiles and waves in `public/images/paper/` are cut from the game's own paper sheets: `python -I -B scripts/build-paper.py C:/dev/puzzle-game`.
+- **Rocket Rabbit** — `C:/Users/Nir/orca/rocket-rabbit`, refreshed September 28, 2026 from revision `4e926dc`. Features checked against the README, `Characters.gd`, `Zones.gd` and the cosmetics catalog. Fresh screenshots were captured with `tools/capture_screenshots.tscn` (`00_menu`, `01_start`, `94_friends`, `92_shop_hats`) using a temporary player profile. The older screenshots in `docs/design/screenshots/` predate the pixel art. The app icon and feature art come from `docs/store/`.
 - **Pili Words** — `C:/dev/venn-puzzle`, added October 5, 2026. Features checked against the puzzle catalog (96 levels in eight chapters), star ratings and streak. Screenshots are 540 × 1170 captures from `tools/capture_store_shots.gd` (`play`, `mystery`, `win`, `levels`) using isolated saves; the app icon is rendered from the game's `assets/icon.svg`, drawn by `tools/generate_pili_art.py`.
 - **Studio branding** — the paper-cut sunrise heart, rendered November 25, 2026 with the local Krea 2 workflow (Nir-Ohana/puzzle-game#947). The 1024 × 1024 source is `docs/brand/ohana-sunrise-heart-source.png`; the favicon, app icons, header mark (`public/images/logo-mark.webp`) and default share image (`public/images/ohana-studios.png`) are cut from it with a 3% inset.
 

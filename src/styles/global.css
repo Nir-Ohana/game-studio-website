@@ -1,7 +1,8 @@
 /* Ohana Studios site styles.
-   Mirrors the Shelly Jigsaw in-game look (design/shelly-style-handoff/DESIGN_SPEC.md
-   in the game repo): flat aqua water on top, pearl cards, dark ink text, reef art
-   only at the bottom. One font family (Nunito); hierarchy comes from weight and size. */
+   Mirrors Shelly Jigsaw's paper look (design/shelly-style-handoff/DESIGN_SPEC.md in
+   the game repo, "Paper look"): a cream paper page, cream cards on a gold layer, teal
+   paper buttons, and a paper sea at the foot. The paper itself is made by
+   scripts/build-paper.py. One font family (Nunito); hierarchy comes from weight and size. */
 
 @font-face {
   font-family: 'Nunito';
@@ -16,14 +17,14 @@
   --tide: #3d6270;
   --lagoon: #0b6f7e;
   --lagoon-deep: #085561;
-  --pearl: #fffdf8;
-  --shallows: #e3f3f5;
-  --line: #d5e6e9;
-  --sun: #f5b400;
-  --water-top: #bfe6ee;
-  /* The Ohana Studios logo's paper background, top to bottom. */
-  --brand-deep: #175162;
-  --water: #cdebf0;
+  --page: #f0e4d2;
+  --sheet: #f8f1e3;
+  --gold: #d29e48;
+  --fold: #ded4c0;
+  /* Chosen things and icon tiles. */
+  --aqua: #cce6e5;
+  /* The deepest paper of the sea, and the studio logo's own background. */
+  --deep: #175162;
   --rocket-sky: #e6f4fc;
   --rocket-sun: #fff0bb;
   --rocket-ink: #624719;
@@ -31,16 +32,12 @@
   --pili-peach: #fff0e0;
   --pili-violet: #6a4cc8;
   --pili-violet-deep: #4f379c;
-  --surface-glass: rgba(255, 253, 248, 0.65);
-  --shadow-showcase: 0 16px 40px rgba(15, 58, 74, 0.09);
-
   --radius-card: 24px;
   --radius-inner: 16px;
-  --shadow-card: 0 6px 22px rgba(15, 58, 74, 0.12);
-  /* The game's primary button (ui/theme/shelly_theme_builder.gd primary_fill):
-     a lagoon gradient with a white top highlight, a 4px darker edge and a soft glow. */
-  --primary-top: #15899a;
-  --shadow-button: inset 0 1px 0 rgba(255, 255, 255, 0.35), 0 4px 0 var(--lagoon-deep), 0 10px 22px rgba(11, 111, 126, 0.28);
+  /* A sheet of card stock on its gold layer, lying on the page. */
+  --shadow-card: 0 0 0 1.5px var(--gold), 0 4px 0 1px var(--gold), 0 12px 24px rgba(12, 44, 52, 0.18);
+  --shadow-chip: 0 0 0 1.5px var(--gold), 0 3px 0 0.5px var(--gold), 0 7px 14px rgba(12, 44, 52, 0.16);
+  --shadow-button: 0 4px 0 var(--lagoon-deep), 0 10px 18px rgba(12, 44, 52, 0.28);
   --chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 5l7 7-7 7'/%3E%3C/svg%3E");
 
   --font: 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -70,28 +67,66 @@ body {
   font-weight: 600;
   line-height: 1.6;
   color: var(--ink);
-  background: linear-gradient(180deg, var(--pearl) 0%, var(--shallows) 38%, var(--water) 100%);
-  background-color: var(--water);
+  background: var(--page) url('/images/paper/page.webp');
 }
 
-/* Reef art: bottom of the page only (behind the footer), blurred and faded in. */
-.reef {
-  position: absolute;
-  inset: auto 0 0 0;
-  height: 360px;
-  z-index: -1;
+/* The paper sea (src/components/PaperSea.astro). --wave is one repeat of a wave. */
+.sea {
+  --wave: clamp(820px, 90vw, 1500px);
+  position: relative;
+  height: calc(var(--wave) * 0.165);
+  overflow: hidden;
   pointer-events: none;
-  background: url('/images/backgrounds/reef-ocean-desktop.webp') center bottom / cover no-repeat;
-  filter: blur(4px) saturate(0.8);
-  opacity: 0.55;
-  -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 70%);
-  mask-image: linear-gradient(180deg, transparent 0%, #000 70%);
 }
 
-@media (max-width: 640px) {
-  .reef {
-    background-image: url('/images/backgrounds/reef-ocean-mobile.webp');
+.sea-wave {
+  position: absolute;
+  left: 0;
+  width: calc(100% + var(--wave));
+  height: calc(var(--wave) * 0.10625);
+  background-repeat: repeat-x;
+  background-size: var(--wave) 100%;
+  animation: sea-drift 80s linear infinite;
+}
+
+.sea-back {
+  top: 0;
+  background-image: url('/images/paper/wave-back.webp');
+}
+
+.sea-middle {
+  top: calc(var(--wave) * 0.032);
+  background-image: url('/images/paper/wave-middle.webp');
+  animation-duration: 62s;
+  animation-direction: reverse;
+}
+
+.sea-front {
+  bottom: -1px;
+  background-image: url('/images/paper/wave-front.webp');
+  animation-duration: 48s;
+}
+
+@keyframes sea-drift {
+  to {
+    transform: translateX(calc(-1 * var(--wave)));
   }
+}
+
+/* A band of the deep teal paper, with cream words. */
+.on-deep {
+  background: var(--deep) url('/images/paper/deep.webp');
+  color: var(--sheet);
+}
+
+.on-deep h2,
+.footer-brand,
+.footer-links a {
+  color: var(--sheet);
+}
+
+.on-deep :focus-visible {
+  outline-color: var(--sheet);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -100,6 +135,7 @@ body {
   }
   * {
     transition: none !important;
+    animation: none !important;
   }
 }
 
@@ -178,7 +214,7 @@ p {
   top: 16px;
   z-index: 100;
   padding: 12px 20px;
-  background: var(--pearl);
+  background: var(--sheet);
   border-radius: 999px;
   box-shadow: var(--shadow-card);
 }
@@ -186,7 +222,7 @@ p {
 /* ---------- Card ---------- */
 
 .card {
-  background: var(--pearl);
+  background: var(--sheet);
   border-radius: var(--radius-card);
   box-shadow: var(--shadow-card);
   padding: 24px;
@@ -217,7 +253,7 @@ p {
   padding: 0 24px;
   color: #fff;
   font-size: 22px;
-  background: linear-gradient(180deg, var(--primary-top), var(--lagoon));
+  background: var(--lagoon);
   box-shadow: var(--shadow-button);
 }
 
@@ -239,7 +275,7 @@ p {
 
 .btn-primary:hover {
   color: #fff;
-  background: linear-gradient(180deg, var(--lagoon), var(--lagoon-deep));
+  background: #0a6573;
 }
 
 .btn-primary:active {
@@ -250,15 +286,14 @@ p {
 .btn-secondary {
   min-height: 56px;
   color: var(--lagoon);
-  background: var(--pearl);
-  border: 2px solid var(--lagoon);
-  box-shadow: 0 4px 12px rgba(15, 58, 74, 0.08);
+  background: var(--sheet);
+  box-shadow: var(--shadow-chip);
 }
 
 .btn-secondary:hover,
 .btn-secondary:active {
   color: var(--lagoon-deep);
-  background: var(--shallows);
+  background: #fffaf0;
 }
 
 .btn svg {
@@ -271,7 +306,7 @@ p {
 
 .site-header {
   padding: 24px 0;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 2px solid var(--fold);
 }
 
 .site-header .wrap {
@@ -321,9 +356,9 @@ p {
   align-items: center;
   gap: 4px;
   padding: 4px;
-  background: var(--surface-glass);
+  background: var(--sheet);
   border-radius: 999px;
-  border: 1px solid var(--line);
+  box-shadow: var(--shadow-chip);
 }
 
 .nav a {
@@ -338,10 +373,13 @@ p {
   text-decoration: none;
 }
 
-.nav a:hover,
+.nav a:hover {
+  background: var(--aqua);
+}
+
 .nav a[aria-current='page'] {
-  background: var(--shallows);
-  color: var(--lagoon);
+  background: var(--lagoon);
+  color: #fff;
 }
 
 @media (max-width: 640px) {
@@ -408,7 +446,7 @@ section[id],
 }
 
 .game-link:hover {
-  background: var(--shallows);
+  background: #fffaf0;
 }
 
 .game-link img {
@@ -476,8 +514,8 @@ section[id],
   min-height: 40px;
   padding: 0 16px;
   border-radius: 999px;
-  background: var(--pearl);
-  box-shadow: var(--shadow-card);
+  background: var(--sheet);
+  box-shadow: var(--shadow-chip);
   font-size: 17px;
   font-weight: 800;
   color: var(--lagoon);
@@ -516,7 +554,7 @@ section[id],
   }
 }
 
-/* Phone mockup */
+/* A screen mounted on card stock, like the frames in the game. */
 
 .phone {
   position: relative;
@@ -524,8 +562,8 @@ section[id],
   margin: 0 auto;
   padding: 10px;
   border-radius: 44px;
-  background: var(--ink);
-  box-shadow: 0 24px 60px rgba(15, 58, 74, 0.28);
+  background: var(--sheet);
+  box-shadow: 0 0 0 1.5px var(--gold), 0 5px 0 1px var(--gold), 0 22px 44px rgba(12, 44, 52, 0.3);
 }
 
 .phone img {
@@ -559,7 +597,7 @@ section[id],
   border-radius: var(--radius-inner);
   aspect-ratio: 540 / 1170;
   object-fit: cover;
-  background: var(--shallows);
+  background: var(--aqua);
 }
 
 .screen figcaption {
@@ -605,21 +643,6 @@ section[id],
   display: flex;
   flex-direction: column;
   gap: 10px;
-}
-
-.feature-icon {
-  width: 52px;
-  height: 52px;
-  display: grid;
-  place-items: center;
-  border-radius: 14px;
-  background: var(--shallows);
-  color: var(--lagoon);
-}
-
-.feature-icon svg {
-  width: 28px;
-  height: 28px;
 }
 
 .feature p {
@@ -746,6 +769,7 @@ section[id],
 
 .prose-card {
   max-width: 820px;
+  margin-top: 24px;
   padding: 32px;
 }
 
@@ -790,7 +814,7 @@ section[id],
 
 .prose hr {
   border: 0;
-  border-top: 1px solid var(--line);
+  border-top: 1px solid var(--fold);
   margin: 32px 0;
 }
 
@@ -798,7 +822,7 @@ section[id],
   margin-left: 0;
   padding: 12px 20px;
   border-left: 4px solid var(--lagoon);
-  background: var(--shallows);
+  background: var(--aqua);
   border-radius: 0 12px 12px 0;
 }
 
@@ -806,7 +830,7 @@ section[id],
   font-size: 0.9em;
   padding: 2px 6px;
   border-radius: 6px;
-  background: var(--shallows);
+  background: var(--aqua);
 }
 
 .prose table {
@@ -820,7 +844,7 @@ section[id],
   text-align: left;
   vertical-align: top;
   padding: 10px 12px;
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid var(--fold);
 }
 
 .table-scroll {
@@ -831,7 +855,7 @@ section[id],
 /* ---------- Footer ---------- */
 
 .site-footer {
-  padding: 64px 0 32px;
+  padding: 20px 0 32px;
 }
 
 .site-footer .wrap {
@@ -839,27 +863,13 @@ section[id],
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
-}
-
-.footer-card {
-  width: 100%;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
   gap: 12px 24px;
-  padding: 18px 24px;
-  background: var(--surface-glass);
-  border: 1px solid var(--line);
-  box-shadow: none;
 }
 
 .footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 12px;
-  color: var(--ink);
   font-size: 20px;
   font-weight: 900;
   line-height: 1.2;
@@ -872,7 +882,7 @@ section[id],
 
 .footer-brand small {
   display: block;
-  color: var(--tide);
+  color: var(--aqua);
   font-size: 17px;
   font-weight: 600;
 }
@@ -901,40 +911,38 @@ section[id],
 
 /* ---------- Home: one long page, Shelly Jigsaw first ---------- */
 
-/* Poster: a Krea 2 painting with code-drawn waves along its foot. */
+/* Poster: words and two screens on the paper page, with the paper sea at its foot
+   and Shelly swimming behind the front wave. */
 .poster {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(32px, 6vw, 72px) 0 clamp(110px, 12vw, 160px);
-  background: var(--water-top);
+  padding: clamp(32px, 5vw, 64px) 0 clamp(96px, 12vw, 180px);
 }
 
-.poster-art,
-.poster-art img {
+.poster .sea {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.poster-art {
-  z-index: -2;
-}
-
-.poster-art img {
-  object-fit: cover;
-  object-position: center 40%;
-}
-
-.poster-waves {
-  position: absolute;
-  left: 0;
-  bottom: -1px;
+  inset: auto 0 0;
   z-index: -1;
-  width: 100%;
-  height: clamp(80px, 11vw, 150px);
-  pointer-events: none;
+  /* Shelly's head rises over the waves; the poster cuts the sides. */
+  overflow: visible;
+}
+
+.sea-shelly {
+  position: absolute;
+  bottom: 18%;
+  left: 41%;
+  width: calc(var(--wave) * 0.15);
+  animation: sea-bob 7s ease-in-out infinite alternate;
+}
+
+@keyframes sea-bob {
+  from {
+    transform: translateY(3%) rotate(-3deg);
+  }
+  to {
+    transform: translateY(-5%) rotate(3deg);
+  }
 }
 
 .poster-inner {
@@ -949,19 +957,13 @@ section[id],
   flex-direction: column;
   gap: 12px;
   max-width: 540px;
-  padding: clamp(22px, 3vw, 36px);
-  border-radius: var(--radius-card);
-  background: rgba(255, 253, 248, 0.9);
-  box-shadow: var(--shadow-showcase);
-  -webkit-backdrop-filter: blur(6px);
-  backdrop-filter: blur(6px);
 }
 
 .poster-icon {
   width: 88px;
   height: 88px;
   border-radius: 22px;
-  box-shadow: var(--shadow-card);
+  box-shadow: 0 8px 18px rgba(12, 44, 52, 0.28);
 }
 
 .poster h1 {
@@ -1037,10 +1039,9 @@ section[id],
   rotate: -7deg;
 }
 
-/* Reel: Shelly Jigsaw screens fanned out, then the best moments. */
+/* Reel: Shelly Jigsaw screens fanned out on the sea floor, then the best moments. */
 .reel {
-  padding: 48px 0 80px;
-  background: var(--pearl);
+  padding: 32px 0 72px;
 }
 
 .band-head {
@@ -1063,7 +1064,6 @@ section[id],
 
 .band-head p {
   margin: 0;
-  color: var(--tide);
 }
 
 .reel-strip {
@@ -1120,7 +1120,9 @@ section[id],
   gap: 8px;
   padding: 24px;
   border-radius: var(--radius-card);
-  background: var(--shallows);
+  background: var(--sheet);
+  color: var(--ink);
+  box-shadow: var(--shadow-card);
 }
 
 .moments svg {
@@ -1160,15 +1162,11 @@ section[id],
 
 .wave-edge path {
   fill: var(--to);
+  filter: drop-shadow(0 -2px 4px rgba(12, 44, 52, 0.22));
 }
 
 .wave-edge .wave-edge-back {
   opacity: 0.5;
-}
-
-.wave-edge-flip {
-  scale: 1 -1;
-  margin: -1px 0 0;
 }
 
 /* Other games: one full-width band each, in the game's own colours. */
@@ -1208,7 +1206,7 @@ section[id],
   width: 100%;
   margin-bottom: 8px;
   border-radius: var(--radius-card);
-  box-shadow: var(--shadow-showcase);
+  box-shadow: 0 14px 30px rgba(12, 44, 52, 0.2);
   image-rendering: pixelated;
 }
 
@@ -1222,7 +1220,7 @@ section[id],
 .band-chip {
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(255, 253, 248, 0.8);
+  background: var(--sheet);
   color: var(--band-ink);
   font-size: 16px;
   font-weight: 800;
@@ -1280,11 +1278,9 @@ section[id],
 }
 
 /* Studio and contact */
-/* Studio: the brand band, in the logo's own deep teal with the logo set in it. */
+/* The same deep paper as the logo set in it; the footer goes on below. */
 .studio {
   padding: clamp(40px, 6vw, 72px) 0 clamp(32px, 4vw, 48px);
-  background: linear-gradient(180deg, var(--brand-deep), var(--ink));
-  color: var(--pearl);
 }
 
 .studio-grid {
@@ -1301,14 +1297,6 @@ section[id],
   box-shadow: 0 18px 40px rgba(4, 24, 32, 0.45);
 }
 
-.studio-copy h2 {
-  color: var(--pearl);
-}
-
-.studio-copy p:last-child {
-  color: rgba(255, 253, 248, 0.86);
-}
-
 .studio-grid p {
   margin: 12px 0 0;
 }
@@ -1322,12 +1310,13 @@ section[id],
 .studio-contact {
   padding: 28px;
   border-radius: var(--radius-card);
-  background: var(--pearl);
+  background: var(--sheet);
   color: var(--ink);
-  box-shadow: 0 18px 40px rgba(4, 24, 32, 0.35);
+  box-shadow: var(--shadow-card);
 }
 
-.studio-contact h2 {
+.on-deep .studio-contact h2 {
+  color: var(--ink);
   font-size: 28px;
 }
 
@@ -1360,6 +1349,14 @@ section[id],
   }
   .studio-logo {
     width: min(168px, 46vw);
+  }
+  /* The screens stand in the middle here, so Shelly gets the water below them. */
+  .poster {
+    padding-bottom: 210px;
+  }
+  .sea-shelly {
+    left: 8%;
+    bottom: 26%;
   }
   .poster-phones {
     display: flex;
@@ -1437,10 +1434,3 @@ section[id],
     white-space: normal;
   }
 }
-
-/* Parallax (src/pages/index.astro): only the poster painting moves, slower
-   than the page, behind the card. Nothing moves over text. */
-.poster-art {
-  will-change: transform;
-}
-
