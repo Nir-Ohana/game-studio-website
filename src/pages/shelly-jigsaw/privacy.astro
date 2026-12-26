@@ -2,12 +2,12 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CONTACT_EMAIL, STUDIO } from '../../site';
 
-const effective = 'December 13, 2026';
+const effective = 'December 26, 2026';
 ---
 
 <BaseLayout
   title="Shelly Jigsaw privacy policy"
-  description="How the Shelly Jigsaw app by Ohana Studios handles your information, including cloud saves with Google Play Games and iCloud, game measurement with Google Analytics for Firebase, ad measurement with Meta, and ads from Google AdMob."
+  description="How the Shelly Jigsaw app by Ohana Studios handles your information, including cloud saves with Google Play Games and iCloud, game measurement with Google Analytics for Firebase, ad measurement with Meta, purchases through Google Play, and ads from Google AdMob."
 >
   <div class="wrap">
     <article class="card prose-card">
@@ -48,6 +48,10 @@ const effective = 'December 13, 2026';
             those ads, as described below.
           </li>
           <li>
+            On Android you can choose to buy shells or remove ads. <strong>Google Play</strong> takes
+            the payment. We never see your card or payment details.
+          </li>
+          <li>
             We advertise the game on Facebook and Instagram. In many countries the app tells
             <strong>Meta</strong> when it is installed and opened and when you finish your first
             puzzle, so we can see whether those ads work. It never sends your name, email or photos.
@@ -58,8 +62,8 @@ const effective = 'December 13, 2026';
         <p>
           The app saves your puzzle progress, finished puzzles, stars and shells, Shelly's
           field notes, settings (such as sound and vibration), simple counters that decide how
-          often ads appear and, if you turn on the Daily reminder, the hour you usually first open
-          the game each day. This information is kept in the app's private storage on your device and
+          often ads appear, a note of what you bought and, if you turn on the Daily reminder, the hour
+          you usually first open the game each day. This information is kept in the app's private storage on your device and
           is never sent to us. Uninstalling the app, or clearing its data in Android settings,
           deletes it from your phone. On iPhone, deleting the app deletes it.
         </p>
@@ -165,12 +169,46 @@ const effective = 'December 13, 2026';
           delete your backup, see <a href="#delete-your-data">Delete your Shelly Jigsaw data</a>.
         </p>
 
+        <h2 id="purchases">Purchases (Android)</h2>
+        <p>
+          The game is free. If you want, you can buy shells, or pay once to remove the full-screen ads
+          and the banner. These purchases are sold through <strong>Google Play</strong>.
+        </p>
+        <ul>
+          <li>
+            Google Play takes the payment with your Google account. The app and we never receive your
+            card or payment details.
+          </li>
+          <li>
+            Google Play tells the app which items you bought, with a code for each purchase. The app
+            keeps on your phone whether ads are removed, and a scrambled form of the codes, so a
+            purchase is never paid out twice.
+          </li>
+          <li>
+            Google Play shows us a record of each order, such as the order number, the item, the date,
+            the price and the country, so we can handle refunds, accounting and taxes.
+          </li>
+          <li>
+            Google Analytics receives which item was chosen and bought, as described in
+            <a href="#game-measurement">How we measure the game</a>.
+          </li>
+          <li>
+            Google keeps your purchase history in your Google account, under the
+            <a href="https://policies.google.com/privacy" rel="noopener">Google Privacy Policy</a>.
+          </li>
+        </ul>
+        <p>
+          Removing ads belongs to your Google account, so it comes back when you reinstall the game or
+          change phones. Shells you bought are part of your game progress. They come back only if you
+          use cloud saving.
+        </p>
+
         <h2 id="game-measurement">How we measure the game</h2>
         <p>
           Shelly Jigsaw uses <strong>Google Analytics for Firebase</strong>, a Google service, to
           understand which puzzles people enjoy and to improve the game and its ads. The app sends
           Google game events, such as when a puzzle is started, finished, shared or left, how long it took,
-          hints used and video ads watched. These events never include your name, email or photos.
+          hints used, video ads watched and, on Android, items bought. These events never include your name, email or photos.
         </p>
         <p>
           Google Analytics also records basic app information, such as when the app was first
@@ -264,7 +302,8 @@ const effective = 'December 13, 2026';
           </li>
         </ol>
         <p>
-          <strong>What is kept:</strong> nothing is kept by Ohana Studios. Information collected by
+          <strong>What is kept:</strong> nothing is kept by Ohana Studios, except the Google Play order
+          records of any purchases, which we may need for refunds, accounting and taxes. Information collected by
           Google for ads, game measurement and Google Play Games is handled under Google's own retention policies;
           you can manage ad data at <a href="https://myadcenter.google.com" rel="noopener">My Ad Center</a>.
           Information sent to Meta, for measuring our ads or for showing ads, is handled under
@@ -276,7 +315,8 @@ const effective = 'December 13, 2026';
         <p>
           Shelly Jigsaw shows three kinds of ads: optional videos you can choose to watch for an extra
           hint or to double the shells you earn for a puzzle, occasional full-screen ads between
-          puzzles, and a small banner below the puzzle. Ads never cover the pieces, and full-screen
+          puzzles, and a small banner below the puzzle. If you buy Remove ads, the full-screen ads and
+          the banner stop, and only the optional videos remain. Ads never cover the pieces, and full-screen
           ads never interrupt a puzzle you are solving.
         </p>
         <p>
@@ -354,6 +394,7 @@ const effective = 'December 13, 2026';
             </thead>
             <tbody>
               <tr><td>Internet and network state</td><td>To load ads, to back up your progress with Google Play Games or iCloud, and to send the game measurements described above. Puzzles are built into the app and do not need a connection.</td></tr>
+              <tr><td>Google Play billing (Android)</td><td>To show prices and sell shells and Remove ads through Google Play, if you choose to buy.</td></tr>
               <tr><td>Advertising ID</td><td>Used by Google AdMob and the Meta SDK, and on Android by Unity Ads, Meta Audience Network and Google Analytics, to show and measure ads, as described above.</td></tr>
               <tr><td>Tracking (iPhone)</td><td>Asked with Apple's tracking message. If you allow it, Google AdMob can use the IDFA to show more relevant ads, and the Meta SDK can use it to measure our ads. The game works the same either way.</td></tr>
               <tr><td>Ad and install measurement (install referrer, Android ad services)</td><td>Used by Google AdMob, Google Analytics and the Meta SDK to measure which ads and store pages bring players to the game and, where you allow it, to show more relevant ads.</td></tr>
@@ -381,8 +422,8 @@ const effective = 'December 13, 2026';
         <p>
           Depending on where you live (for example under the GDPR in Europe or state laws in the
           United States), you may have the right to access, correct or delete personal information,
-          or to opt out of its "sale" or "sharing" for targeted advertising. Because we do not hold
-          personal information about you, most requests are best handled by the choices above or
+          or to opt out of its "sale" or "sharing" for targeted advertising. Because we hold no
+          personal information about you beyond any Google Play order records, most requests are best handled by the choices above or
           directly with Google, which holds your ad data and your Android cloud backup, or with Apple for your iCloud backup. We are happy to help with any request: just email us.
         </p>
 
