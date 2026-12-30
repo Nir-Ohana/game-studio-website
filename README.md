@@ -16,6 +16,7 @@ The homepage is one long page that leads with Shelly Jigsaw: a poster on cream p
 | `/pili-words/` | `src/pages/[game].astro` and shared game layout |
 | `/shelly-jigsaw/privacy/` | `src/pages/shelly-jigsaw/privacy.astro` (Google Play and AdMob privacy policy URL) |
 | `/shelly-jigsaw/terms/` | `src/pages/shelly-jigsaw/terms.astro` (Google Play Terms of Service URL) |
+| any wrong address | `src/pages/404.astro` |
 | `/privacy` | Redirects to the Shelly Jigsaw policy (`astro.config.mjs`) |
 | `/app-ads.txt` | `public/app-ads.txt` (AdMob authorized sellers) |
 

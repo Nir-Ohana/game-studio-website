@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import test from 'node:test';
 import { parse } from 'parse5';
@@ -115,4 +115,12 @@ test('legacy privacy links still lead to the game-specific policy', () => {
   assert.match(redirect, /http-equiv="refresh"/);
   assert.match(redirect, /\/shelly-jigsaw\/privacy\//);
   assert.ok(readFileSync('dist/app-ads.txt', 'utf8').includes('pub-7409104514915121'));
+});
+
+test('no page uses an em dash, the page-not-found page included', () => {
+  const pages = readdirSync('dist', { recursive: true }).map(String).filter(file => file.endsWith('.html'));
+  assert.ok(pages.includes('404.html'), "Without our own 404 page, GitHub's shows, and it has an em dash");
+  for (const file of pages) {
+    assert.doesNotMatch(readFileSync(join('dist', file), 'utf8'), /\u2014|&mdash;|&#8212;|&#x2014;|\\u2014/i, `Em dash in ${file}`);
+  }
 });
