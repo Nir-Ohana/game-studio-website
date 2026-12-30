@@ -1,6 +1,6 @@
 # Ohana Studios website
 
-The studio site at [ohana-studios.me](https://ohana-studios.me): showcases for Shelly Jigsaw, Rocket Rabbit and Pili Words, plus Shelly Jigsaw's privacy policy.
+The studio site at [ohana-studios.me](https://ohana-studios.me): showcases for Shelly Jigsaw, Rocket Rabbit and Pili Words, plus Shelly Jigsaw's privacy policy and terms of service.
 
 The shared layout follows Shelly Jigsaw's paper look (cream paper page, cream cards on a gold edge, teal paper buttons, a paper sea at the foot, dark readable text, Nunito). Rocket Rabbit has its own pixel art and sunny accent. The header and site icons use the Ohana Studios paper-cut sunrise heart. Tokens are at the top of `src/styles/global.css`.
 
@@ -15,6 +15,7 @@ The homepage is one long page that leads with Shelly Jigsaw: a poster on cream p
 | `/rocket-rabbit/` | `src/pages/[game].astro` and shared game layout |
 | `/pili-words/` | `src/pages/[game].astro` and shared game layout |
 | `/shelly-jigsaw/privacy/` | `src/pages/shelly-jigsaw/privacy.astro` (Google Play and AdMob privacy policy URL) |
+| `/shelly-jigsaw/terms/` | `src/pages/shelly-jigsaw/terms.astro` (Google Play Terms of Service URL) |
 | `/privacy` | Redirects to the Shelly Jigsaw policy (`astro.config.mjs`) |
 | `/app-ads.txt` | `public/app-ads.txt` (AdMob authorized sellers) |
 

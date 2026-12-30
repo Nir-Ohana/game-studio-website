@@ -1,6 +1,6 @@
 ---
 import PaperSea from './PaperSea.astro';
-import { STUDIO, CONTACT_EMAIL, PRIVACY_PATH } from '../site';
+import { STUDIO, CONTACT_EMAIL, PRIVACY_PATH, TERMS_PATH } from '../site';
 
 interface Props { sea: boolean }
 const { sea } = Astro.props;
@@ -20,6 +20,7 @@ const year = new Date().getFullYear();
       <a href="/rocket-rabbit/">Rocket Rabbit</a>
       <a href="/pili-words/">Pili Words</a>
       <a href={PRIVACY_PATH}>Shelly Jigsaw privacy policy</a>
+      <a href={TERMS_PATH}>Shelly Jigsaw terms</a>
       <a href={`mailto:${CONTACT_EMAIL}`}>Email us</a>
     </nav>
   </div>

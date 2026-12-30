@@ -5,7 +5,7 @@ import test from 'node:test';
 import { parse } from 'parse5';
 
 const origin = 'https://ohana-studios.me';
-const routes = ['/', '/shelly-jigsaw/', '/rocket-rabbit/', '/pili-words/', '/shelly-jigsaw/privacy/'];
+const routes = ['/', '/shelly-jigsaw/', '/rocket-rabbit/', '/pili-words/', '/shelly-jigsaw/privacy/', '/shelly-jigsaw/terms/'];
 const games = [['/shelly-jigsaw/', 'Shelly Jigsaw'], ['/rocket-rabbit/', 'Rocket Rabbit'], ['/pili-words/', 'Pili Words']];
 
 function nodes(node, tag) {
