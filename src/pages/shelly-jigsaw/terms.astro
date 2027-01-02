@@ -2,7 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CONTACT_EMAIL, PRIVACY_PATH, STUDIO } from '../../site';
 
-const effective = 'December 30, 2026';
+const effective = 'January 2, 2027';
 ---
 
 <BaseLayout
@@ -27,9 +27,9 @@ const effective = 'December 30, 2026';
         <h2>The short version</h2>
         <ul>
           <li>The game is free to play and shows ads. You never have to buy anything.</li>
-          <li>On Android you can buy shells, or pay once to remove ads. There is no subscription.</li>
+          <li>You can buy shells, or pay once to remove ads. There is no subscription.</li>
           <li>Shells are for use in the game only. They cannot be turned into money.</li>
-          <li>Google Play handles payments and refunds.</li>
+          <li>Google Play handles payments and refunds on Android, and Apple on iPhone.</li>
           <li>Nothing here takes away the rights the law gives you where you live.</li>
         </ul>
 
@@ -44,19 +44,20 @@ const effective = 'December 30, 2026';
           or buy anything.
         </p>
 
-        <h2 id="purchases">Purchases (Android)</h2>
+        <h2 id="purchases">Purchases</h2>
         <p>
-          Purchases are optional and are sold through <strong>Google Play</strong>. You see the full
-          price in Google Play before you pay, and
+          Purchases are optional. They are sold through <strong>Google Play</strong> on Android and
+          through <strong>Apple</strong> on iPhone. You see the full price before you pay, and
           <a href="https://play.google.com/about/play-terms/" rel="noopener">Google Play's terms</a>
-          also apply. Nothing is for sale in the iPhone game today.
+          or <a href="https://www.apple.com/legal/internet-services/itunes/" rel="noopener">Apple's terms</a>
+          also apply.
         </p>
         <ul>
           <li>
             <strong>Remove ads</strong> is a single payment. It stops the full-screen ads and the
-            banner. Videos you choose to watch for a reward stay. It belongs to the Google account
-            that bought it, so it comes back when you reinstall the game or change to another
-            Android phone with that account. It does not carry over to iPhone.
+            banner. Videos you choose to watch for a reward stay. It belongs to the Google account or
+            Apple Account that bought it, so it comes back when you reinstall the game or move to
+            another phone with the same account. It does not move between Android and iPhone.
           </li>
           <li>
             <strong>Shells</strong> are added to your game when the payment goes through. You can
@@ -70,7 +71,7 @@ const effective = 'December 30, 2026';
 
         <h2 id="shells">About shells</h2>
         <p>
-          You earn shells by playing, and on Android you can also buy them. Earned or bought, shells
+          You earn shells by playing, and you can also buy them. Earned or bought, shells
           have no value outside the game. They cannot be exchanged for money, sold, or given to
           another player.
         </p>
@@ -82,9 +83,11 @@ const effective = 'December 30, 2026';
 
         <h2 id="refunds">Refunds</h2>
         <p>
-          You can ask for a refund through
+          On Android, you can ask for a refund through
           <a href="https://support.google.com/googleplay/answer/2479637" rel="noopener">Google Play's refund page</a>.
-          Google Play decides under its own refund policy. If Remove ads is refunded, the ads come
+          On iPhone, ask Apple at
+          <a href="https://reportaproblem.apple.com" rel="noopener">reportaproblem.apple.com</a>.
+          Google Play or Apple decides under its own refund policy. If Remove ads is refunded, the ads come
           back.
         </p>
         <p>
